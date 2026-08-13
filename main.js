@@ -22,7 +22,12 @@ import { chromium } from "playwright";
     const day = activeDays.nth(i);
     await day.click();
 
+    await page.locator('button.time-selection').first().waitFor({
+      state: 'visible',
+      timeout: 5000
+          });
     const timeSlots = page.locator('button.time-selection');
+    console.log('Found time slots:', await timeSlots.count());
     for (let j = 0; j < await timeSlots.count(); j++) {
       const timeSlot = timeSlots.nth(j);
       await timeSlot.click();
